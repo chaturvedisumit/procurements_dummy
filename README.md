@@ -198,3 +198,4 @@ This project uses data contracts to ensure quality and alignment between data pr
 
   * **Input Contracts (`data_contracts/`):** The `source_*.yaml` files in this directory define the expected schema of the raw data provided by the different sources.
   * **Output Contract (`data_contracts/output_contract.yml`):** This file serves as the final deliverable to the consumer team. It formally documents the schema, data types, and business descriptions for the final `procurements` and `bids` data marts, ensuring that the pipeline output meets their exact requirements.# procurements_dummy
+# procurements_dummy
