@@ -1,0 +1,9 @@
+# procurement_dbt/profiles.yml
+
+datenna_procurements:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: procurement.duckdb
+    

@@ -1,7 +1,3 @@
-Of course. Here is the full `README.md` file with the final section on how to inspect the tables included.
-
------
-
 # Procurement Data Processing Pipeline with dbt and DuckDB
 
 This project contains a dbt pipeline designed to ingest, process, and standardize procurement data from multiple raw sources. The final output consists of two clean, reliable data marts ready for business intelligence and platform integration.
@@ -198,4 +194,3 @@ This project uses data contracts to ensure quality and alignment between data pr
 
   * **Input Contracts (`data_contracts/`):** The `source_*.yaml` files in this directory define the expected schema of the raw data provided by the different sources.
   * **Output Contract (`data_contracts/output_contract.yml`):** This file serves as the final deliverable to the consumer team. It formally documents the schema, data types, and business descriptions for the final `procurements` and `bids` data marts, ensuring that the pipeline output meets their exact requirements.# procurements_dummy
-# procurements_dummy

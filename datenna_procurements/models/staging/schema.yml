@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_procurements
+    description: "Cleansed and unified procurement data from all sources. One row per procurement."
+    columns:
+      - name: procurement_id
+        tests:
+          - unique
+          - not_null
+      - name: date_accessed
+        tests:
+          - not_null
+      - name: source_id
+        tests:
+          - not_null
+
+  - name: stg_bids
+    description: "Cleansed and unified bid data from all sources. One row per bid."
+    columns:
+      - name: procurement_number
+        tests:
+          - not_null
+      - name: date_accessed
+        tests:
+          - not_null
+      - name: source_id
+        tests:
+          - not_null

@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw_data
+    description: "Raw data loaded from JSONL files via base models."
+    database: procurement
+    schema: main
+
+    tables:
+      - name: base_bids
+        description: "Raw bids data from all sources."
+
+      - name: base_procurements
+        description: "Raw procurements data from all sources, unioned by name."

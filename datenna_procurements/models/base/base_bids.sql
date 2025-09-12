@@ -1,0 +1,1 @@
+{{ union_bids(['bids_12', 'bids_34', 'bids_56']) }}

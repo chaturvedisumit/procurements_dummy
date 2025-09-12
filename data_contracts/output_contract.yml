@@ -1,0 +1,80 @@
+# output_contract.yml
+# This contract defines the final, cleaned data tables that are delivered to consumers.
+
+version: 2
+
+models:
+  - name: procurements
+    description: "Final output table for the 'Procurements Page' use case. Contains one procurement per row with aggregated information about the winning bid."
+    columns:
+      - name: procurement_id
+        data_type: VARCHAR
+        description: "The unique primary key for a procurement."
+        constraints:
+          - type: not_null
+          - type: unique
+
+      - name: procurement_title
+        data_type: VARCHAR
+        description: "The cleaned title of the procurement, with identification codes removed."
+        constraints:
+          - type: not_null
+
+      - name: buyer_name
+        data_type: VARCHAR
+        description: "The name of the buyer organization."
+
+      - name: publish_date
+        data_type: DATE
+        description: "The date the procurement was published."
+
+      - name: number_of_bids
+        data_type: BIGINT
+        description: "The total number of bids received for the procurement."
+
+      - name: winning_supplier
+        data_type: VARCHAR
+        description: "The name of the supplier who won the bid. Null if no winner is declared."
+
+      - name: winning_bid_value
+        data_type: DOUBLE
+        description: "The monetary value of the winning bid. This value should always be positive."
+
+  - name: bids
+    description: "Final output table for the 'Company Profile Page' use case. Contains one row per bid submitted, allowing for easy filtering by company."
+    columns:
+      - name: procurement_id
+        data_type: VARCHAR
+        description: "Identifier for the procurement the bid is associated with."
+        constraints:
+          - type: not_null
+
+      - name: supplier_name
+        data_type: VARCHAR
+        description: "The name of the company that submitted the bid."
+        constraints:
+          - type: not_null
+
+      - name: procurement_title
+        data_type: VARCHAR
+        description: "The original title of the procurement."
+
+      - name: is_winning_bid
+        data_type: BOOLEAN
+        description: "A flag that is TRUE if this specific bid was the winning one."
+
+      - name: publish_date
+        data_type: DATE
+        description: "The date the associated procurement was published."
+
+      - name: currency
+        data_type: VARCHAR
+        description: "The currency symbol of the bid (e.g., ¥)."
+
+      - name: bid_amount
+        data_type: DOUBLE
+        description: "The numeric value of the bid, cleaned of currency symbols and formatting."
+
+      - name: source_id
+        data_type: VARCHAR
+        description: "The identifier of the original data source."

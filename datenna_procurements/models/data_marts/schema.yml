@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: bids
+    description: "Table for the 'company profile' use case. Contains all procurements a company has bid on. One row per bid."
+    columns:
+      - name: procurement_id
+        tests:
+          - not_null
+      - name: supplier_name
+        tests:
+          - not_null
+
+  - name: procurements
+    description: "Table for the 'procurements page' use case. Contains one row per procurement with aggregated bid info."
+    columns:
+      - name: procurement_id
+        description: "The unique primary key for a procurement."
+        tests:
+          - unique
+          - not_null
+      - name: procurement_title
+        description: "The cleaned title of the procurement."
+        tests:
+          - not_null
+      - name: winning_bid_value
+        description: "The value of the winning bid. Should not be negative."
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+      - name: winning_supplier
+        tests:
+          - relationships:
+              to: ref('bids')
+              field: supplier_name

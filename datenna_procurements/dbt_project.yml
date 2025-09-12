@@ -1,0 +1,25 @@
+# dbt_project.yml
+
+name: 'datenna_procurements'
+version: '1.0.0'
+config-version: 2
+profile: 'datenna_procurements'
+
+# This setting configures which folder to look for models in.
+model-paths: ["models"]
+
+# These settings tell dbt which directories to clean when you run `dbt clean`
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Configuring models
+models:
+  datenna_procurements:
+    # Folders here correspond to subdirectories in your `models/` directory
+    base:
+      +materialized: view
+    staging:
+      +materialized: view
+    data_marts:
+      +materialized: table
