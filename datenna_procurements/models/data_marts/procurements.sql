@@ -7,13 +7,27 @@ procurements AS (
     SELECT * FROM {{ ref('stg_procurements') }}
 ),
 
+-- Anomaly 1: Find procurements with more than one winner
 procurements_with_multiple_winners AS (
     SELECT
         procurement_id
     FROM {{ ref('bids') }}
-    WHERE is_winning_bid = true -- Because we corrected the logic to include single source
+    WHERE is_winning_bid = true
     GROUP BY 1
     HAVING COUNT(*) > 1
+),
+
+-- Anomaly 2: Find 'single source announcement' procurements with more than one bidder
+single_source_multiple_bidders AS (
+    SELECT
+        p.procurement_id
+    FROM procurements AS p
+    INNER JOIN bids AS b
+        ON p.procurement_number = b.procurement_number
+        AND p.source_id = b.source_id
+    WHERE p.procurement_type = 'single source announcement'
+    GROUP BY 1
+    HAVING COUNT(b.supplier_name) > 1
 ),
 
 bid_aggregates AS (
@@ -44,5 +58,9 @@ LEFT JOIN
     bid_aggregates agg ON p.procurement_id = agg.procurement_id
 WHERE
     p.procurement_title IS NOT NULL
-    -- Add this filter to exclude the bad data from the final table
-    AND p.procurement_id NOT IN (SELECT procurement_id FROM procurements_with_multiple_winners)
+    -- Exclude the bad data from the final table
+    AND p.procurement_id NOT IN (
+        SELECT procurement_id FROM procurements_with_multiple_winners
+        UNION ALL
+        SELECT procurement_id FROM single_source_multiple_bidders
+    )

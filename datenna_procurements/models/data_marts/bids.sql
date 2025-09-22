@@ -9,9 +9,11 @@ bids AS (
 SELECT
     p.procurement_id,
     b.supplier_name,
+    b.procurement_number,
     p.procurement_title,
     CASE
         WHEN p.procurement_type = 'announcement of winning bid' THEN true
+        WHEN p.procurement_type = 'single source announcement' THEN true
         ELSE false
     END AS is_winning_bid,
     strptime(p.publish_date_str, '%m/%d/%Y')::DATE AS publish_date,
